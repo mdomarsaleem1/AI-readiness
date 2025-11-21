@@ -1,0 +1,62 @@
+# AI Readiness Example Configuration
+# Use this file with: ai-readiness --config configs/example_config.yaml
+
+# Database settings
+database:
+  type: postgresql
+  host: localhost
+  port: 5432
+  name: your_database
+  user: your_user
+  password: your_password
+
+# Gemini AI settings
+gemini:
+  api_key: ""  # Set via GEMINI_API_KEY environment variable
+  model_name: gemini-pro
+  embedding_model: models/embedding-001
+  temperature: 0.3
+  max_output_tokens: 2048
+
+# Embedding store settings
+embedding:
+  dimension: 768
+  index_type: Flat
+  index_path: data/embeddings/faiss.index
+  metadata_path: data/embeddings/metadata.json
+  chunk_size: 1000
+  chunk_overlap: 200
+
+# Code scraper settings
+scraper:
+  file_extensions:
+    - .py
+    - .sql
+    - .java
+    - .js
+    - .ts
+    - .go
+    - .rs
+    - .scala
+  exclude_dirs:
+    - node_modules
+    - .git
+    - __pycache__
+    - venv
+    - .venv
+    - build
+    - dist
+    - target
+  max_file_size_kb: 500
+  include_comments: true
+
+# Output settings
+output:
+  format: json
+  output_dir: output
+  include_lineage_graph: true
+  include_metadata: true
+
+# General settings
+log_level: INFO
+batch_size: 10
